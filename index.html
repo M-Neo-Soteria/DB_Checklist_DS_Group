@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preventive Maintenance - LDB/ELDB/PDB/UDB/RCCB</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .form-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #000;
+            padding: 2px;
+        }
+        .header-1 {
+            font-size: 14px;
+            padding: 4px;
+        }
+        .header-2 {
+            font-size: 15px;
+            padding: 5px;
+        }
+        .header-3 {
+            font-size: 12px;
+            padding: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: -1px; /* Overlaps bottom border with the next table's top border */
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 5px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        /* Prevents html2pdf from slicing rows in half if it needs a second page */
+        tr {
+            page-break-inside: avoid !important;
+        }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        .bold { font-weight: bold; }
+        .text-underline { text-decoration: underline; }
+        .v-top { vertical-align: top; }
+        .v-bottom { vertical-align: bottom; }
+        
+        /* Cleanly eliminate double outer borders so the .form-container handles the edge */
+        table tr td:first-child, table tr th:first-child { border-left: none; }
+        table tr td:last-child, table tr th:last-child { border-right: none; }
+        table:first-of-type tr:first-child td, table:first-of-type tr:first-child th { border-top: none; }
+        table:last-of-type tr:last-child td { border-bottom: none; }
+
+        /* --- INPUT STYLING --- */
+        .input-cell {
+            padding: 0 !important;
+        }
+        .full-input {
+            width: 100%;
+            height: 100%;
+            min-height: 26px;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 5px 8px;
+            box-sizing: border-box;
+        }
+        .full-input:focus {
+            background-color: #f0f8ff;
+        }
+        textarea.full-input {
+            resize: none;
+            display: block;
+            height: calc(100% - 25px);
+            padding-top: 2px;
+            overflow: hidden; /* Prevents scrollbars from appearing in PDF */
+        }
+        .inline-input {
+            border: none;
+            border-bottom: 1px dotted #ccc;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 2px 5px;
+            width: 60%;
+        }
+        .inline-input:focus {
+            border-bottom: 1px solid #000;
+            background-color: #f0f8ff;
+        }
+
+        /* --- ACTION BUTTONS STYLING --- */
+        .action-container {
+            max-width: 1250px;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-success {
+            background-color: #28a745;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container" id="pdf-content">
+    <table>
+        <tr>
+            <td rowspan="4" style="width: 20%; text-align: center; padding: 5px;">
+                <img src="logo.png" style="max-height: 60px; max-width: 100%; object-fit: contain;" alt="DS Group Logo">
+            </td>
+            <td colspan="2" class="text-center bold header-1">
+                Dharampal Satyapal Ltd.
+            </td>
+            <td rowspan="4" style="width: 20%; text-align: center; padding: 5px;">
+                <img src="logo2.png" style="max-height: 40px; max-width: 100%; object-fit: contain;" alt="Tenon fm Logo">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="text-center bold header-1">
+                Plot -6, 7, 8, 9, 10, Block - C - SECTOR - 67, NOIDA, U.P.
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="text-center bold header-2">
+                PREVENTIVE MAINTENANCE - LDB/ELDB/PDB/UDB/RCCB
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="text-center header-3">
+                PLEASE FOLLOW - SAFETY & LOCKOUT TAGOUT PROCEDURES
+            </td>
+        </tr>
+        <tr>
+            <td class="bold">Equipment name</td>
+            <td class="bold" style="width: 30%;">PDB</td>
+            <td colspan="2" class="bold">DB No: 01 , UB Elect Room no -01 , ( B wing )</td>
+        </tr>
+        <tr>
+            <td class="bold">Location &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:</td>
+            <td class="bold">Electrical room 1</td>
+            <td colspan="2" class="bold"></td>
+        </tr>
+        <tr>
+            <td class="bold">PM Frequency :</td>
+            <td class="bold">Monthly</td>
+            <td colspan="2" class="bold">Date of completion: <input type="date" class="inline-input" style="width: 50%;"></td>
+        </tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="text-center bold" style="width: 6%;">S. No</th>
+                <th class="text-center bold" style="width: 70%;">Job Operations</th>
+                <th class="text-center bold" style="width: 24%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td class="text-center">1</td><td>Switch off the incoming supply Panel</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">2</td><td>Place visual signage flag- Men at work, Apply LOTO after power off.</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">3</td><td>Check and clean the dust from inner side , Inspect all cable glands</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">4</td><td>Record the Voltage and load current details before and after PM.</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">5</td><td>Check Visually for loose connections and tight if loose</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">6</td><td>Check for hot spots physically feeling and take necessary action</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">7</td><td>Check DB earthing terminals , Values should be as per protocol</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">8</td><td>Check Panel locks & Hinges , working Ok or not.</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">9</td><td>Check all MCBs , Terminal Blocks , Wire thimbles and loose connections</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">10</td><td>Check all MCBs , Terminal Blocks , Wire thimbles and loose connections</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+            <tr><td class="text-center">11</td><td>Check all distribution nomenclature</td><td class="input-cell"><input type="text" class="full-input text-center"></td></tr>
+        </tbody>
+    </table>
+
+    <table>
+        <tr>
+            <td colspan="4" class="bold" style="font-size: 14px;">Parameters:</td>
+        </tr>
+        <tr>
+            <th class="text-center bold" style="width: 25%;">Rating:</th>
+            <th class="text-center bold" style="width: 25%;">Before PM</th>
+            <th class="text-center bold" style="width: 25%;">After PM</th>
+            <th class="text-center bold" style="width: 25%;"></th>
+        </tr>
+        <tr>
+            <td class="text-center">Voltage R-Y</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Voltage Y-B</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Voltage B-R</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Voltage N-E</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Current R</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Current Y</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Current B</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+        <tr>
+            <td class="text-center">Current N</td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+            <td class="input-cell"><input type="text" class="full-input text-center"></td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <td class="v-top input-cell" style="height: 100px; width: 50%;">
+                <div class="bold text-underline" style="padding: 5px 8px 2px;">ABNORMALITIES:</div>
+                <textarea class="full-input"></textarea>
+            </td>
+            <td class="v-top input-cell" style="width: 50%;">
+                <div class="bold text-underline" style="padding: 5px 8px 2px;">CORRECTIVE ACTION TAKEN:</div>
+                <textarea class="full-input"></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td class="v-top input-cell" style="height: 80px;">
+                <div class="bold text-underline" style="padding: 5px 8px 2px;">SPARES USED:</div>
+                <textarea class="full-input"></textarea>
+            </td>
+            <td class="v-top input-cell">
+                <div class="bold text-underline" style="padding: 5px 8px 2px;">ANY SUGGESTIONS:</div>
+                <textarea class="full-input"></textarea>
+            </td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <td class="v-bottom input-cell" style="height: 60px; width: 33.33%;">
+                <input type="text" class="full-input text-center" style="height: calc(100% - 25px);">
+                <div class="bold text-center" style="padding: 0 8px 5px;">Completed By</div>
+            </td>
+            <td class="v-bottom input-cell" style="width: 33.33%;">
+                <input type="text" class="full-input text-center" style="height: calc(100% - 25px);">
+                <div class="bold text-center" style="padding: 0 8px 5px;">Reviewed By</div>
+            </td>
+            <td class="v-bottom input-cell" style="width: 33.33%;">
+                <input type="text" class="full-input text-center" style="height: calc(100% - 25px);">
+                <div class="bold text-center" style="padding: 0 8px 5px;">Eng. Sing..</div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="action-container">
+    <button class="btn btn-success" onclick="saveData()">Save Data</button>
+    <button class="btn btn-danger" onclick="clearData()">Clear Data</button>
+    <button class="btn" onclick="generatePDF()">Export to PDF</button>
+</div>
+
+<script>
+    // --- LOAD PREVIOUSLY SAVED DATA ---
+    window.onload = function() {
+        const savedData = localStorage.getItem('pmFormData');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach((input, index) => {
+                if (data[index]) {
+                    input.value = data[index];
+                }
+            });
+        }
+    };
+
+    // --- SAVE DATA LOCALLY ---
+    function saveData() {
+        const inputs = document.querySelectorAll('input, textarea');
+        const data = {};
+        inputs.forEach((input, index) => {
+            data[index] = input.value;
+        });
+        localStorage.setItem('pmFormData', JSON.stringify(data));
+        alert('Form data saved successfully!');
+    }
+
+    // --- CLEAR DATA ---
+    function clearData() {
+        if(confirm("Are you sure you want to clear all form fields?")) {
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.value = '';
+            });
+            localStorage.removeItem('pmFormData');
+        }
+    }
+
+    // --- GENERATE PDF ---
+    function generatePDF() {
+        // 1. Scroll to top to prevent html2canvas offset bugs
+        window.scrollTo(0, 0);
+
+        const element = document.getElementById('pdf-content');
+        
+        // 2. Temporarily fix margins and lock width so html2canvas doesn't crop the left side
+        const originalMargin = element.style.margin;
+        const originalMaxWidth = element.style.maxWidth;
+        const originalWidth = element.style.width;
+
+        element.style.margin = '0'; // Removing '0 auto' fixes the crop issue!
+        element.style.maxWidth = 'none';
+        element.style.width = '650px'; // Lock to a specific width to fit perfectly on A4 Landscape
+
+        const opt = {
+            margin:       0.3, 
+            filename:     'Preventive_Maintenance_Report.pdf',
+            image:        { type: 'jpeg', quality: 1 },
+            html2canvas:  { 
+                scale: 2, 
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0
+            },
+            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+
+        // 3. Generate the PDF, then restore the original styles once done
+        html2pdf().set(opt).from(element).save().then(() => {
+            element.style.margin = originalMargin || '0 auto';
+            element.style.maxWidth = originalMaxWidth || '1250px';
+            element.style.width = originalWidth || '';
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -37,7 +37,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: -1px; /* Overlaps bottom border with the next table's top border */
+            margin-bottom: -1px;
         }
         th, td {
             border: 1px solid #000;
@@ -45,7 +45,6 @@
             text-align: left;
             vertical-align: middle;
         }
-        /* Prevents html2pdf from slicing rows in half if it needs a second page */
         tr {
             page-break-inside: avoid !important;
         }
@@ -56,8 +55,7 @@
         .text-underline { text-decoration: underline; }
         .v-top { vertical-align: top; }
         .v-bottom { vertical-align: bottom; }
-        
-        /* Cleanly eliminate double outer borders so the .form-container handles the edge */
+
         table tr td:first-child, table tr th:first-child { border-left: none; }
         table tr td:last-child, table tr th:last-child { border-right: none; }
         table:first-of-type tr:first-child td, table:first-of-type tr:first-child th { border-top: none; }
@@ -87,7 +85,7 @@
             display: block;
             height: calc(100% - 25px);
             padding-top: 2px;
-            overflow: hidden; /* Prevents scrollbars from appearing in PDF */
+            overflow: hidden;
         }
         .inline-input {
             border: none;
@@ -145,13 +143,13 @@
     <table>
         <tr>
             <td rowspan="4" style="width: 20%; text-align: center; padding: 5px;">
-                <img src="logo.png" style="max-height: 60px; max-width: 100%; object-fit: contain;" alt="DS Group Logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTFogkbOvAAUBhiO2dxLNjB_L_XmoX2TnBsQ&s" style="max-height: 60px; max-width: 100%; object-fit: contain;" alt="DS Group Logo" crossorigin="anonymous">
             </td>
             <td colspan="2" class="text-center bold header-1">
                 Dharampal Satyapal Ltd.
             </td>
             <td rowspan="4" style="width: 20%; text-align: center; padding: 5px;">
-                <img src="logo2.png" style="max-height: 40px; max-width: 100%; object-fit: contain;" alt="Tenon fm Logo">
+                <img src="https://media.licdn.com/dms/image/v2/C560BAQFsdFk43gclyg/company-logo_200_200/company-logo_200_200/0/1648617375867/tenon_fm_india_logo?e=2147483647&v=beta&t=Tqtx6aZIzsxyRAdPngUBbdWucesv2pR9LqeZaUdKcjg" style="max-height: 70px; max-width: 100%; object-fit: contain;" alt="Tenon fm Logo" crossorigin="anonymous">
             </td>
         </tr>
         <tr>
@@ -317,7 +315,6 @@
 </div>
 
 <script>
-    // --- LOAD PREVIOUSLY SAVED DATA ---
     window.onload = function() {
         const savedData = localStorage.getItem('pmFormData');
         if (savedData) {
@@ -331,7 +328,6 @@
         }
     };
 
-    // --- SAVE DATA LOCALLY ---
     function saveData() {
         const inputs = document.querySelectorAll('input, textarea');
         const data = {};
@@ -342,7 +338,6 @@
         alert('Form data saved successfully!');
     }
 
-    // --- CLEAR DATA ---
     function clearData() {
         if(confirm("Are you sure you want to clear all form fields?")) {
             const inputs = document.querySelectorAll('input, textarea');
@@ -353,21 +348,17 @@
         }
     }
 
-    // --- GENERATE PDF ---
     function generatePDF() {
-        // 1. Scroll to top to prevent html2canvas offset bugs
         window.scrollTo(0, 0);
-
         const element = document.getElementById('pdf-content');
-        
-        // 2. Temporarily fix margins and lock width so html2canvas doesn't crop the left side
+
         const originalMargin = element.style.margin;
         const originalMaxWidth = element.style.maxWidth;
         const originalWidth = element.style.width;
 
-        element.style.margin = '0'; // Removing '0 auto' fixes the crop issue!
+        element.style.margin = '0'; 
         element.style.maxWidth = 'none';
-        element.style.width = '650px'; // Lock to a specific width to fit perfectly on A4 Landscape
+        element.style.width = '800px'; 
 
         const opt = {
             margin:       0.3, 
@@ -376,16 +367,15 @@
             html2canvas:  { 
                 scale: 2, 
                 useCORS: true,
-                scrollX: 0,
-                scrollY: 0
+                logging: false,
+                letterRendering: true
             },
             jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
         };
 
-        // 3. Generate the PDF, then restore the original styles once done
         html2pdf().set(opt).from(element).save().then(() => {
             element.style.margin = originalMargin || '0 auto';
-            element.style.maxWidth = originalMaxWidth || '1250px';
+            element.style.maxWidth = originalMaxWidth || '950px';
             element.style.width = originalWidth || '';
         });
     }
